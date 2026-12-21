@@ -8,7 +8,7 @@ private let columnWidth = 20
 public func renderMenu(stats: MemoryStats, pressure: PressureLevel, topApps: [AppUsage], executablePath: String) -> String {
     let totalGB = Int((Double(stats.total) / bytesPerGiB).rounded())
     var lines = [
-        "\(formatGB(stats.used)) | sfimage=circle.fill sfcolor=\(pressure.colorHex)",
+        "\(pressure.emoji) \(formatGB(stats.used))",
         "---",
         "Память: \(formatGBNumber(stats.used)) из \(totalGB) GB · \(pressure.label)",
         "---",

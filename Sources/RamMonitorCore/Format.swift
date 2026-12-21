@@ -34,12 +34,13 @@ public enum PressureLevel: Equatable, Sendable {
         }
     }
 
-    public var colorHex: String {
+    /// Colored dot for the menu bar; emoji keep their color where SwiftBar would tint a symbol white.
+    public var emoji: String {
         switch self {
-        case .normal: "#34C759"
-        case .warning: "#FFCC00"
-        case .critical: "#FF3B30"
-        case .unknown: "#8E8E93"
+        case .normal: "🟢"
+        case .warning: "🟡"
+        case .critical: "🔴"
+        case .unknown: "⚪"
         }
     }
 }

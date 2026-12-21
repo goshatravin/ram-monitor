@@ -19,8 +19,8 @@ let GiB: UInt64 = 1 << 30
     #expect(PressureLevel.warning.label == "Повышенная")
     #expect(PressureLevel.critical.label == "Критическая")
     #expect(PressureLevel.unknown.label == "Неизвестно")
-    #expect(PressureLevel.normal.colorHex == "#34C759")
-    #expect(PressureLevel.warning.colorHex == "#FFCC00")
-    #expect(PressureLevel.critical.colorHex == "#FF3B30")
-    #expect(PressureLevel.unknown.colorHex == "#8E8E93")
+    #expect(PressureLevel.normal.emoji == "🟢")
+    #expect(PressureLevel.warning.emoji == "🟡")
+    #expect(PressureLevel.critical.emoji == "🔴")
+    #expect(PressureLevel.unknown.emoji == "⚪")
 }
