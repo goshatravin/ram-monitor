@@ -34,13 +34,13 @@ public enum PressureLevel: Equatable, Sendable {
         }
     }
 
-    /// Colored dot for the menu bar; emoji keep their color where SwiftBar would tint a symbol white.
+    /// Menu bar face for the pressure level (emoji keep their color; SwiftBar tints symbols white).
     public var emoji: String {
         switch self {
-        case .normal: "🟢"
-        case .warning: "🟡"
-        case .critical: "🔴"
-        case .unknown: "⚪"
+        case .normal: "🙂"
+        case .warning: "😬"
+        case .critical: "🥵"
+        case .unknown: "🤔"
         }
     }
 }

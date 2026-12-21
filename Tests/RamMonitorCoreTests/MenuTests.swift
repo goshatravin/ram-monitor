@@ -13,7 +13,7 @@ let pluginPath = "/Users/x/Library/Application Support/SwiftBar/Plugins/ram-moni
         AppUsage(name: "claude", bundleID: nil, bytes: GiB * 4 / 10),
     ], executablePath: pluginPath)
     #expect(output == """
-    🟡 12.7 GB
+    😬 12.7 GB
     ---
     Память: 12.7 из 16 GB · Повышенная
     ---
@@ -58,7 +58,7 @@ let pluginPath = "/Users/x/Library/Application Support/SwiftBar/Plugins/ram-moni
     func firstLine(_ pressure: PressureLevel) -> Substring {
         renderMenu(stats: sampleStats, pressure: pressure, topApps: [], executablePath: "/p").split(separator: "\n")[0]
     }
-    #expect(firstLine(.normal) == "🟢 12.7 GB")
-    #expect(firstLine(.critical) == "🔴 12.7 GB")
-    #expect(firstLine(.unknown) == "⚪ 12.7 GB")
+    #expect(firstLine(.normal) == "🙂 12.7 GB")
+    #expect(firstLine(.critical) == "🥵 12.7 GB")
+    #expect(firstLine(.unknown) == "🤔 12.7 GB")
 }
