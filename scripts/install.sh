@@ -17,4 +17,15 @@ rm -f "$plugin_dir/ram-monitor.5s"
 target="$plugin_dir/ram-monitor.5s.bin"
 cp "$(swift build -c release --show-bin-path)/ram-monitor" "$target"
 chmod +x "$target"
+
+# A compiled plugin can't carry SwiftBar metadata in comments; SwiftBar reads it from this
+# extended attribute (base64). Hide SwiftBar's default items; keep its own submenu for Settings.
+metadata='<xbar.title>RAM Monitor</xbar.title>
+<xbar.desc>RAM usage always visible in the menu bar</xbar.desc>
+<xbar.abouturl>https://github.com/goshatravin/ram-monitor</xbar.abouturl>
+<swiftbar.hideAbout>true</swiftbar.hideAbout>
+<swiftbar.hideRunInTerminal>true</swiftbar.hideRunInTerminal>
+<swiftbar.hideLastUpdated>true</swiftbar.hideLastUpdated>
+<swiftbar.hideDisablePlugin>true</swiftbar.hideDisablePlugin>'
+xattr -w com.ameba.SwiftBar "$(printf '%s' "$metadata" | base64)" "$target"
 echo "Installed: $target"
