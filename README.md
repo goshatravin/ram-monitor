@@ -3,20 +3,40 @@
 A tiny [SwiftBar](https://github.com/swiftbar/SwiftBar) plugin for macOS that keeps RAM usage always visible in the menu bar.
 
 ```
-● 12.7 GB
+😬 12.7 GB
 ```
 
 - **The number** is memory used, matching "Memory Used" in Activity Monitor.
-- **The dot color** is memory pressure as macOS reports it: green (normal), yellow (warning), red (critical).
-- **Click it** for a breakdown (app memory, compressed, wired, cached files, swap) and the top 5 apps by memory, each one counted with all its helper processes. Every app has a **Quit** submenu that quits it normally, like ⌘Q.
+- **The face** is memory pressure as macOS reports it: 🙂 normal, 😬 warning, 🥵 critical (🤔 if unavailable).
+- **Click it** for a breakdown (app memory, compressed, wired, cached files, swap) and the top 5 apps by memory, each one counted with all its helper processes (Safari includes its web-content processes, as in Activity Monitor). Every app has a **Quit** submenu that quits it normally, like ⌘Q.
 
 Written in Swift, compiled to a native binary, and refreshed every 5 seconds.
 
-> Status: work in progress. See [docs/design.md](docs/design.md) (in Russian).
+The menu is in Russian. Design notes: [docs/design.md](docs/design.md) (in Russian).
 
 ## Install
 
-Coming soon.
+Requires macOS 14+ and Xcode (or the Swift toolchain).
+
+```sh
+brew install --cask swiftbar
+git clone https://github.com/goshatravin/ram-monitor.git
+cd ram-monitor
+./scripts/install.sh
+open -a SwiftBar
+```
+
+Then in SwiftBar → Settings turn on **Launch at Login**.
+
+`install.sh` builds a release binary and copies it into the SwiftBar plugin folder as `ram-monitor.5s.bin` (refreshes every 5 seconds). Run it again after pulling changes.
+
+## Development
+
+```sh
+swift test
+swift run ram-monitor              # print the menu
+swift run ram-monitor quit <bundleID>
+```
 
 ## License
 
