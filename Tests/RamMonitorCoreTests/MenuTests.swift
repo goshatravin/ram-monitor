@@ -15,21 +15,19 @@ let pluginPath = "/Users/x/Library/Application Support/SwiftBar/Plugins/ram-moni
     #expect(output == """
     😬 12.7 GB
     ---
-    Память: 12.7 из 16 GB · Повышенная
+    12.7 of 16 GB · Warning
     ---
-    Приложения          4.5 GB | font=Menlo size=13
-    Сжато               6.2 GB | font=Menlo size=13
-    Системная           2.0 GB | font=Menlo size=13
-    Кэш файлов          2.7 GB | font=Menlo size=13
-    Swap                1.9 / 3.0 GB | font=Menlo size=13
+    Slack           0.6 GB | font=Menlo size=12
+    --Quit | bash="/Users/x/Library/Application Support/SwiftBar/Plugins/ram-monitor.5s" param1=quit param2=com.tinyspeck.slackmacgap terminal=false refresh=true
+    claude          0.4 GB | font=Menlo size=12
     ---
-    Больше всего едят:
-    Slack               0.6 GB | font=Menlo size=13
-    --Закрыть | bash="/Users/x/Library/Application Support/SwiftBar/Plugins/ram-monitor.5s" param1=quit param2=com.tinyspeck.slackmacgap terminal=false refresh=true
-    claude              0.4 GB | font=Menlo size=13
-    ---
-    Открыть Мониторинг системы | bash=/usr/bin/open param1=-b param2=com.apple.ActivityMonitor terminal=false
-    Обновить сейчас | refresh=true
+    Details
+    --App memory    4.5 GB | font=Menlo size=12
+    --Compressed    6.2 GB | font=Menlo size=12
+    --Wired         2.0 GB | font=Menlo size=12
+    --Cached files  2.7 GB | font=Menlo size=12
+    --Swap          1.9 / 3.0 GB | font=Menlo size=12
+    Open Activity Monitor | bash=/usr/bin/open param1=-b param2=com.apple.ActivityMonitor terminal=false
 
     """)
 }
@@ -37,14 +35,14 @@ let pluginPath = "/Users/x/Library/Application Support/SwiftBar/Plugins/ram-moni
 @Test func cliGroupHasNoQuit() {
     let output = renderMenu(stats: sampleStats, pressure: .normal,
                             topApps: [AppUsage(name: "claude", bundleID: nil, bytes: GiB)], executablePath: "/p")
-    #expect(!output.contains("Закрыть"))
+    #expect(!output.contains("Quit"))
 }
 
 @Test func sanitizesPipeAndTruncates() {
     let output = renderMenu(stats: sampleStats, pressure: .normal,
                             topApps: [AppUsage(name: "A|B Very Long Application Name", bundleID: "x", bytes: GiB)],
                             executablePath: "/p")
-    #expect(output.contains("\nA¦B Very Long Appl… 1.0 GB | font=Menlo size=13\n"))
+    #expect(output.contains("\nA¦B Very Long…  1.0 GB | font=Menlo size=12\n"))
     #expect(!output.contains("A|B"))
 }
 

@@ -27,10 +27,10 @@ public enum PressureLevel: Equatable, Sendable {
 
     public var label: String {
         switch self {
-        case .normal: "Нормально"
-        case .warning: "Повышенная"
-        case .critical: "Критическая"
-        case .unknown: "Неизвестно"
+        case .normal: "Normal"
+        case .warning: "Warning"
+        case .critical: "Critical"
+        case .unknown: "Unknown"
         }
     }
 

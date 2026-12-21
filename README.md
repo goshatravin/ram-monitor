@@ -8,11 +8,24 @@ A tiny [SwiftBar](https://github.com/swiftbar/SwiftBar) plugin for macOS that ke
 
 - **The number** is memory used, matching "Memory Used" in Activity Monitor.
 - **The face** is memory pressure as macOS reports it: 🙂 normal, 😬 warning, 🥵 critical (🤔 if unavailable).
-- **Click it** for a breakdown (app memory, compressed, wired, cached files, swap) and the top 5 apps by memory, each one counted with all its helper processes (Safari includes its web-content processes, as in Activity Monitor). Every app has a **Quit** submenu that quits it normally, like ⌘Q.
+- **Click it** for the top 5 apps by memory, each one counted with all its helper processes (Safari includes its web-content processes, as in Activity Monitor). Every app has a **Quit** submenu that quits it normally, like ⌘Q. **Details** shows the breakdown: app memory, compressed, wired, cached files, swap.
+
+```
+12.4 of 16 GB · Warning
+───────────────────────
+Safari          4.8 GB ▸ Quit
+WebStorm        2.5 GB ▸ Quit
+node            1.9 GB
+Microsoft Teams 1.3 GB ▸ Quit
+T3 Code (Beta)  1.0 GB ▸ Quit
+───────────────────────
+Details              ▸
+Open Activity Monitor
+```
 
 Written in Swift, compiled to a native binary, and refreshed every 5 seconds.
 
-The menu is in Russian. Design notes: [docs/design.md](docs/design.md) (in Russian).
+Design notes: [docs/design.md](docs/design.md) (in Russian).
 
 ## Install
 
