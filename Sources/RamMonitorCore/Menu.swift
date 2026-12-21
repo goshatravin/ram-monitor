@@ -16,7 +16,7 @@ public func renderMenu(stats: MemoryStats, pressure: PressureLevel, topApps: [Ap
     ]
     for app in topApps {
         lines.append(row(displayName(app.name), formatGB(app.bytes)))
-        if let bundleID = app.bundleID {
+        if let bundleID = app.bundleID, isPlainBundleID(bundleID) {
             lines.append("--Quit | bash=\"\(executablePath)\" param1=quit param2=\(bundleID) terminal=false refresh=true")
         }
     }
@@ -31,6 +31,11 @@ public func renderMenu(stats: MemoryStats, pressure: PressureLevel, topApps: [Ap
         "Open Activity Monitor | bash=/usr/bin/open param1=-b param2=com.apple.ActivityMonitor terminal=false",
     ]
     return lines.joined(separator: "\n") + "\n"
+}
+
+/// SwiftBar passes params through a shell; only offer Quit for ordinary reverse-DNS identifiers.
+private func isPlainBundleID(_ bundleID: String) -> Bool {
+    !bundleID.isEmpty && bundleID.allSatisfy { $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "." || $0 == "-") }
 }
 
 /// Label padded to a fixed column so values line up in the monospaced font.

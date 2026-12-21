@@ -60,3 +60,11 @@ let pluginPath = "/Users/x/Library/Application Support/SwiftBar/Plugins/ram-moni
     #expect(firstLine(.critical) == "🥵 12.7 GB")
     #expect(firstLine(.unknown) == "🤔 12.7 GB")
 }
+
+@Test func noQuitForBundleIDWithShellCharacters() {
+    let output = renderMenu(stats: sampleStats, pressure: .normal,
+                            topApps: [AppUsage(name: "Evil", bundleID: "com.x;touch /tmp/pwned", bytes: GiB)],
+                            executablePath: "/p")
+    #expect(!output.contains("Quit"))
+    #expect(!output.contains("pwned"))
+}

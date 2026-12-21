@@ -50,7 +50,9 @@ public func groupByApp(_ samples: [ProcessSample], appInfo: (String) -> (name: S
         .map { key, bytes in
             if key.hasSuffix(".app") {
                 let info = appInfo(key)
-                return AppUsage(name: info.name, bundleID: info.bundleID, bytes: bytes)
+                // Finder, Dock, loginwindow…: part of the system, never offered for quitting.
+                let isSystem = key.hasPrefix("/System/Library/CoreServices/")
+                return AppUsage(name: info.name, bundleID: isSystem ? nil : info.bundleID, bytes: bytes)
             }
             return AppUsage(name: key, bundleID: nil, bytes: bytes)
         }

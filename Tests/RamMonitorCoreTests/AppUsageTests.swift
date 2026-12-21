@@ -55,3 +55,10 @@ import Testing
         AppUsage(name: "com.apple.WebKit.WebContent", bundleID: nil, bytes: 50),
     ])
 }
+
+@Test func coreServicesAppsAreNotQuittable() {
+    let samples = [ProcessSample(executablePath: "/System/Library/CoreServices/Finder.app/Contents/MacOS/Finder", footprint: 10)]
+    #expect(groupByApp(samples, appInfo: { _ in ("Finder", "com.apple.finder") }) == [
+        AppUsage(name: "Finder", bundleID: nil, bytes: 10),
+    ])
+}
